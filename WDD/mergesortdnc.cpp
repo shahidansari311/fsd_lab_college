@@ -7,15 +7,19 @@ void merg(int *arr,int s,int e){
     int len1=mid-s+1;
     int len2=e-mid;
 
+    //Array declration
     int* left=new int[len1];
     int* right=new int[len2];
 
+    //Creating left array
     int k=s;
     for(int i=0;i<len1;i++){
         left[i]=arr[k];
         k++;
     }
 
+
+    //Creating right array
     k=mid+1;
     for(int i=0;i<len2;i++){
         right[i]=arr[k];
@@ -27,6 +31,7 @@ void merg(int *arr,int s,int e){
     int rightindex=0;
     int mainindex=s;
 
+    //Sorting and merging array
     while(leftindex<len1 && rightindex<len2){
         if(left[leftindex]<right[rightindex]){
             arr[mainindex++]=left[leftindex++];
@@ -52,16 +57,19 @@ void mergesort(int *arr,int s,int e){
 
     int mid=(s+e)/2;
 
+    //dividing and sorting left half
     mergesort(arr,s,mid);
 
+    //divinding and sorting right half
     mergesort(arr,mid+1,e);
 
+    //merging both array
     merg(arr,s,e);
 }
 
 int main(){
-    int arr[]={4,7,1,2,5,3,8};
-    int n=7;
+    int arr[]={4,7,1,2,5,6,6,6,6,6,6,6,3,8};
+    int n=14;
 
     int s=0;
     int e=n-1;
