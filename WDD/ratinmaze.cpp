@@ -70,7 +70,7 @@ int main(){
 
     solveMaze(maze,0,0,row,col,visited,path,output);
 
-    for( auto i:path){
+    for(auto i:path){
         cout<<i<<endl;
     }
     return 0;
