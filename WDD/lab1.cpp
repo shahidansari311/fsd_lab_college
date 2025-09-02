@@ -42,8 +42,16 @@ void deletion(int *arr,int n,int a){
 }
 
 int main(){
-    int arr[10]={1,2,3,4,5};
-    int n=9;
+    int n;
+    cout<<"Enter the size of array : ";
+    cin>>n;
+    int arr[n+1];
+    cout<<"Enter the array: "<<endl;
+    for(int i=0;i<n;i++){
+        cout<<"Enter element "<<i+1<<" : ";
+        cin>>arr[i];
+    }
+    cout<<endl;
     cout<<"Original array : ";
     printarray(arr,n);
     int a,x;
@@ -51,9 +59,9 @@ int main(){
     cin>>a;
     cout<<"Enter the element : ";
     cin>>x;
-    insertionarray(arr,n,a,x);
+    insertionarray(arr,n+1,a,x);
     cout<<"New array after insertion : ";
-    printarray(arr,n);
+    printarray(arr,n+1);
     cout<<endl;
 
     int b;
