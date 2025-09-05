@@ -5,13 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <title>Lab 2 4 september</title>
+    
 </head>
-<body style=" height:100px ;width: 100px; display: flex ; ">
-    <div class="a">
-        <div style="padding: 10px; border: solid black 2px;">Shahid Ansari</div>
-        <div style="padding: 10px; border: solid black 2px;">Cse 24</div>
-        <div style="padding: 10px; border: solid black 2px;"> Homework</div>
-        
-    </div> 
+<body>
+    <table border="1" cellpadding="8" cellspacing="9">
+        <thead>
+            <td>Serial No.</td>
+            <td>Name</td>
+            <td>Package</td>
+        </thead>
+        <tr>
+            <td>1</td>
+            <td>Amazon</td>
+            <td>45LPA</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Nvidia</td>
+            <td>62LPA</td>
+        </tr>
+    </table> 
+    <button id="abc">Dont click here</button>
+    <script src="script.js">
+        const e=document.getElementById("abc");
+        e.addEventListener("click",function(){
+            alert("Chutiya Hai kya be")
+        })
+    </script>
 </body>
 </html>
