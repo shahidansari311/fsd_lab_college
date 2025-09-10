@@ -4,11 +4,10 @@ using namespace std;
 
 
 //normal array version
-void insertusingarray(vector<int>&num,int a){
-    int n=num.size();
-    num.push_back(0);
+void insertusingarray(int num[],int n,int a){
+    num[n+1]=0;
     int b=0;
-    for(int i=n-1;i>=0;i--){
+    for(int i=n;i>=0;i--){
         if(num[i]>a){
             num[i+1]=num[i];
         }
@@ -17,7 +16,6 @@ void insertusingarray(vector<int>&num,int a){
             break;
         }
     }
-    cout<<b<<endl;
     num[b]=a;
 }
 
@@ -40,14 +38,27 @@ void insertusingarray(vector<int>&num,int a){
 //     num.insert(num.begin() + b, a);
 // }
 
-int main(){
-    vector<int>arr={1,2,3,4,6,8,9,11};
-    int n;
-    cout<<"Enter element : ";
-    cin>>n;
-    //insertpoint(arr,n);  //binary search version
-    insertusingarray(arr,n);
+// int main(){
+//     vector<int>arr={1,2,3,4,6,8,9,11};
+//     int n;
+//     cout<<"Enter element : ";
+//     cin>>n;
+//     //insertpoint(arr,n);  //binary search version
+//     insertusingarray(arr,n);
 
+//     for(auto w:arr){
+//         cout<<w<<" ";
+//     }
+//     cout<<endl;
+//     return 0;
+// }
+
+int main(){
+    int n=7;
+    int a;
+    cin>>a;
+    int arr[n]={1,2,3,5,7,8,11};
+    insertusingarray(arr,n,a);
     for(auto w:arr){
         cout<<w<<" ";
     }
