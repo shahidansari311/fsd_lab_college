@@ -26,19 +26,36 @@ void print(Node* head) {
     cout << endl;
 }
 
+void insertAtHead(Node* &head,int data){
+    Node* newNode=new Node(data);
+    newNode ->next =head;
+    head=newNode;
+}
+
 int main() {
-    Node* first = new Node(10);
-    Node* second = new Node(20);
-    Node* third = new Node(30);
-    Node* fourth = new Node(40);
-    Node* fifth = new Node(40);
+    
+    Node* head=NULL;
+    insertAtHead(head,500);
+    insertAtHead(head,000);
+    insertAtHead(head,700);
+    insertAtHead(head,900);
 
-    first->next = second;
-    second->next = third;
-    third->next = fourth;
-    fourth->next = fifth;
 
-    print(first);
+    print(head);
+
+    
+    // Node* first = new Node(10);
+    // Node* second = new Node(20);
+    // Node* third = new Node(30);
+    // Node* fourth = new Node(40);
+    // Node* fifth = new Node(40);
+
+    // first->next = second;
+    // second->next = third;
+    // third->next = fourth;
+    // fourth->next = fifth;
+
+    // print(first);
 
     return 0;
 }
