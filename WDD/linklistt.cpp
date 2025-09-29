@@ -44,11 +44,15 @@ void insertAtEnd(Node* &head,int val){
 
 void insertAfter(Node* &head,int val,int key){
     Node* newNode=new Node(val);
+    
     if(head==NULL) return;
+    
     Node* temp=head;
-    while(temp->data!=key && temp!=NULL){
+    
+    while( temp!=NULL && temp->data!=key){
         temp=temp->next;
     }
+    
     if(temp == NULL) return;
 
     newNode->next=temp->next;
@@ -57,41 +61,147 @@ void insertAfter(Node* &head,int val,int key){
 
 void insertBefore(Node* &head,int val,int key){
     Node* newNode=new Node(val);
+    
     if(head==NULL) return;
+    
     if (head->data == key){
         insertAtHead(head,val);
         return;
     }
+    
     Node * temp=head;
+    
     while(temp->next!=NULL && temp->next->data!=key){
         temp=temp->next;
     }
+    
     if (temp->next == NULL) return;
+    
     newNode->next=temp->next;
     temp->next=newNode;
 }
+
+void deleteAtbegin(Node* &head){
+    Node* temp=head;
+    head=head->next;
+    delete temp;
+}
+
+void deleteAtend(Node* &head){
+    if(head==NULL) return;
+
+    if(head->next == NULL) { 
+        delete head;
+        head = NULL;
+        return;
+
+    }
+    Node* temp=head;
+
+    while(temp->next->next!=NULL){
+        temp=temp->next;
+    }
+
+    delete temp->next;
+    temp->next=NULL;    
+}
+
+void deleteAfter(Node* &head, int key) {
+    if(head == NULL) return;
+
+    Node* temp = head;
+
+    while(temp != NULL && temp->data != key) {
+        temp = temp->next;
+    }
+
+    if(temp == NULL || temp->next == NULL) return;
+
+    Node* del = temp->next;
+    temp->next = del->next;
+    delete del;
+}
+
+
+void deleteBefore(Node* &head, int key) {
+    if(head == NULL || head->data == key) return; 
+
+    Node* prev = NULL;        
+    Node* curr = head;
+
+    if(head->next != NULL && head->next->data == key) {
+        Node* del = head;
+        head = head->next;    
+        delete del;
+        return;
+    }
+
+    while(curr->next != NULL && curr->next->data != key) {
+        prev = curr;
+        curr = curr->next;
+    }
+
+    if(curr->next == NULL) return;
+
+    Node* del = curr;
+    prev->next = curr->next;
+    delete del;
+}
+
+
 
 int main(){
 
     // Node * first=new Node(10);
     // Node * first=NULL;
-    // // Node * second=new Node(20);
-    // // Node * third=new Node(30);
-    // // Node * fourth=new Node(40);
+    // Node * second=new Node(20);
+    // Node * third=new Node(30);
+    // Node * fourth=new Node(40);
 
-    // // first->next=second;
-    // // second->next=third;
-    // // third->next=fourth;
-    // // insertAtHead(first,90);
+    // first->next=second;
+    // second->next=third;
+    // third->next=fourth;
+    // insertAtHead(first,90);
     // insertAtEnd(first,60);
     // cout<<"Printing LL"<<endl;
     // display(first);
 
-    Node* head = new Node(10);
+    // Node* head = new Node(10);
+    // insertAtEnd(head, 20);
+    // insertAtEnd(head, 30);
+
+    // insertAfter(head, 25, 20); 
+    // display(head);
+
+
+
+    Node* head = NULL;
+
+    cout << "Insert at End: ";
+    insertAtEnd(head, 10);
     insertAtEnd(head, 20);
     insertAtEnd(head, 30);
+    display(head); 
 
-    insertAfter(head, 25, 20); 
+    cout << "Insert at Head: ";
+    insertAtHead(head, 5);
+    display(head); 
+
+    cout << "Insert After 20: ";
+    insertAfter(head, 25, 20);
+    display(head); 
+
+    cout << "Insert Before 10: ";
+    insertBefore(head, 7, 10);
+    display(head); 
+
+    cout<<"Delete At Begin ";
+    deleteAtbegin(head);
     display(head);
+
+    cout<<"Delete At End ";
+    deleteAtend(head);
+    display(head);
+
     return 0;
 }
