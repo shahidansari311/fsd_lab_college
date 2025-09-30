@@ -148,6 +148,15 @@ void deleteBefore(Node* &head, int key) {
     delete del;
 }
 
+Node* reverse(Node* &prev,Node* &curr){
+    if(curr==NULL){
+        return prev;
+    }
+    Node* temp=curr->next;
+    curr->next=prev;
+
+    reverse(curr,temp);
+}
 
 
 int main(){
@@ -195,12 +204,16 @@ int main(){
     insertBefore(head, 7, 10);
     display(head); 
 
-    cout<<"Delete At Begin ";
-    deleteAtbegin(head);
-    display(head);
+    // cout<<"Delete At Begin ";
+    // deleteAtbegin(head);
+    // display(head);
 
-    cout<<"Delete At End ";
-    deleteAtend(head);
+    // cout<<"Delete At End ";
+    // deleteAtend(head);
+    // display(head);
+    Node* prev=NULL;
+    Node* curr=head;
+    head=reverse(prev,curr);
     display(head);
 
     return 0;
