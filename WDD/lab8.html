@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* div {
+            background-color: aqua;
+            padding: 20px;
+            border: 2px solid black;
+            border-radius: 25px;
+        } */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        .dropdown-menu{
+            display: none;
+            list-style-type: none;
+            transform: translateX(-35px) translateY(-10px); 
+        }
+        .dropdown-menu li{
+            border: 1px solid;
+            width:80px;
+            margin: 2px;
+            border-radius: 10px ;
+            padding: 3px;
+            background-color: bisque;
+        }
+    </style>
+</head>
+
+<body>
+    <div style="background-color:rgb(205, 181, 109);">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo vitae soluta non at eum ipsa reprehenderit vero
+        repellat nisi voluptates quod, placeat possimus molestiae inventore enim eligendi? Quas, quasi neque.
+    </div>
+
+    <div class="24" id="item1">
+        Shahid
+    </div>
+    <div class="24" id="item2">
+        Shikhar
+    </div>
+    <div class="24" id="item3">
+        Shorya
+    </div>
+    <div class="24" id="item4">
+        Verma
+    </div>
+    <div class="24" id="item5">
+        Ansari
+    </div>
+    <hr>
+    <div class="dropdown">
+        <p>Hello</p>
+        <ul class="dropdown-menu" >
+            <li>Shahid</li>
+            <li>Shikhar</li>
+            <li>Shorya</li>
+        </ul>
+    </div>
+</body>
+
+</html>
