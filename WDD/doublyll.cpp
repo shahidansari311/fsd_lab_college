@@ -14,7 +14,6 @@ class Node{
     }
 };
 
-
 void insertAtHead(Node* &head,int val){
     Node* newNode=new Node(val);
     if(head==NULL){
@@ -79,6 +78,55 @@ void insertBefore(Node* &head,int val,int key){
     temp->prev = newNode;
 }
 
+// void deletestart(Node* &head){
+//     if(head==NULL) return;
+//     if(head->next==head){
+//         delete head;
+//         head=NULL;
+//         return;
+//     }
+//     Node* temp=head;
+//     while(temp->next!=head){
+//         temp=temp->next;
+//     }
+//     Node* a=head;
+//     temp->next=head->next;
+//     head->next->prev=temp;
+//     head=head->next;
+//     delete a;
+// }
+
+void deletestart(Node* &head){
+    if(head==NULL) return;
+    Node* temp=head;
+    head=head->next;
+    if(head!=NULL)
+        head->prev=NULL;
+    delete temp;
+}
+
+void deleteEnd(Node* &head){
+    if(head==NULL){
+        return;
+    }
+    Node* temp=head;
+    while(temp->next!=NULL){
+        temp=temp->next;
+    }
+    temp->prev->next=NULL;
+    delete temp;
+}
+
+void deleteAtAny(Node* head,int key){
+    if(head==NULL) return;
+    Node* temp=head;
+    while(temp!=NULL && temp->data!=key){
+        temp=temp->next;
+    }
+    temp->prev->next=temp->next;
+    delete temp;
+}
+
 void display(Node* head){
     Node* temp=head;
     while(temp!=NULL){
@@ -96,6 +144,9 @@ int main(){
     insertAttail(head,40);
     insertAfter(head,50,20);
     insertBefore(head,50,20);
+    deletestart(head);
+    deleteEnd(head);
+    deleteAtAny(head,20);
 
     display(head);
     return 0;
