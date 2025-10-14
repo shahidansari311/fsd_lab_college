@@ -1,0 +1,21 @@
+.container{
+    margin: 0;
+    padding: 60px;
+    background: rgb(238, 82, 82);
+    /* height: 100%;
+    width: 100%; */
+    display: grid;
+    grid-template-rows: 150px 150px;
+    grid-template-columns: 150px 150px;
+    row-gap: 40px;
+    column-gap: 40px;
+    justify-content: center;
+    align-content: center;
+}
+.box{
+    height: 140px;
+    width: 140px;
+    background: blue;
+    box-shadow: 20px 20px 8px ;
+    border-radius: 10%;
+}
