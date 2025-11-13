@@ -15,7 +15,6 @@ body {
     min-height: 100vh;
 }
 
-/* Navbar */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -85,7 +84,6 @@ body {
     width: 100%;
 }
 
-/* Home Section */
 .home-section {
     display: flex;
     justify-content: space-between;
@@ -228,7 +226,6 @@ body {
     line-height: 1.6;
 }
 
-/* Skills Section */
 .skills {
     padding: 5rem 5%;
     text-align: center;
@@ -270,7 +267,6 @@ body {
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
 }
 
-/* Projects Section */
 .projects {
     background: rgba(255, 255, 255, 0.95);
     padding: 5rem 5%;
@@ -334,7 +330,6 @@ body {
     backdrop-filter: blur(10px);
 }
 
-/* Certifications Section */
 .certifications {
     padding: 5rem 5%;
 }
@@ -380,7 +375,6 @@ body {
     color: #666;
 }
 
-/* Contact Icons */
 .contact {
     padding: 3rem 5%;
     display: flex;
@@ -409,7 +403,6 @@ body {
     background: rgba(255, 255, 255, 0.4);
 }
 
-/* Contact Form */
 .contact-form {
     padding: 5rem 5%;
     display: flex;
@@ -468,7 +461,6 @@ body {
     box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
 }
 
-/* Footer */
 .footer {
     display: flex;
     justify-content: center;
@@ -482,7 +474,6 @@ body {
     border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-/* Responsive Design */
 @media (max-width: 768px) {
     .navbar ul {
         gap: 1rem;
