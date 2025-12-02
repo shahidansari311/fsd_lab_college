@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e9e9e9;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .box {
+            width: 500px;
+            background: white;
+            padding: 25px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .row div {
+            flex: 1;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 7px;
+            margin-top: 4px;
+            margin-bottom: 12px;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+        }
+
+        .dob-row select {
+            width: 32%;
+            display: inline-block;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+            margin-top: -8px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #2874A6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>Registration Form</h2>
+
+        <form onsubmit="return validate()">
+
+            <div class="row">
+                <div>
+                    <label>Name</label>
+                    <input type="text" id="name">
+                    <div id="nameErr" class="error"></div>
+                </div>
+
+                <div>
+                    <label>Password</label>
+                    <input type="password" id="pass">
+                    <div id="passErr" class="error"></div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <label>Email</label>
+                    <input type="text" id="email">
+                    <div id="emailErr" class="error"></div>
+                </div>
+
+                <div>
+                    <label>Phone</label>
+                    <input type="text" id="phone">
+                    <div id="phoneErr" class="error"></div>
+                </div>
+            </div>
+
+            <label>Gender</label><br>
+            <input type="radio" name="g"> Male
+            <input type="radio" name="g"> Female
+            <br><br>
+
+            <label>Date of Birth</label><br>
+            <div class="dob-row">
+                <select id="day"></select>
+                <select id="month"></select>
+                <select id="year"></select>
+            </div>
+
+            <br><br>
+
+            <label>Address</label>
+            <textarea rows="3"></textarea>
+
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <script>
+        function fill(select, start, end, first) {
+            select.innerHTML = `<option>${first}</option>`;
+            for (let i = start; i <= end; i++) {
+                select.innerHTML += `<option>${i}</option>`;
+            }
+        }
+        fill(day, 1, 31, "Day");
+        fill(month, 1, 12, "Month");
+        fill(year, 1980, 2025, "Year");
+        function validate() {
+            let ok = true;
+
+            if (name.value.trim().length < 3) {
+                nameErr.innerHTML = "Enter at least 3 letters";
+                ok = false;
+            } else nameErr.innerHTML = "";
+
+            if (pass.value.trim().length < 6) {
+                passErr.innerHTML = "Minimum 6 characters";
+                ok = false;
+            } else passErr.innerHTML = "";
+
+            if (!email.value.includes("@") || !email.value.includes(".")) {
+                emailErr.innerHTML = "Invalid email";
+                ok = false;
+            } else emailErr.innerHTML = "";
+
+            if (phone.value.length !== 10 || isNaN(phone.value)) {
+                phoneErr.innerHTML = "Phone must be 10 digits";
+                ok = false;
+            } else phoneErr.innerHTML = "";
+
+            return ok;
+        }
+    </script>
+
+</body>
+</html>
